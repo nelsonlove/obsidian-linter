@@ -541,7 +541,7 @@ describe('yaml-uid', () => {
     let after: string;
     expect(() => {
       after = rule.apply(before, {
-        uidKey: badKey as unknown as string,
+        uidKey: badKey,
         format: 'uuid-v7',
         replaceUnusableValues: false,
       });
@@ -605,6 +605,25 @@ describe('yaml-uid', () => {
     const written = /\n([^\n]+): ([^\n]+)\n---/.exec(after);
     expect(written?.[1]).toBe(goodKey);
     expect(isUsableUid(written?.[2] ?? null)).toBe(true);
+  });
+
+  it.each([
+    ['the default', 'uid'],
+    ['a hyphenated key', 'note-id'],
+    ['a dotted key', 'meta.id'],
+    ['a colon-namespaced key', 'dc:identifier'],
+    ['a key with a space', 'note id'],
+    ['a unicode key', 'üid'],
+  ])('keeps an existing id under %s even when replacing unusable values', (_label, goodKey) => {
+    const rule = YamlUid.getRule();
+    const before = `---\n${goodKey}: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555\n---\n# Title\n`;
+    const after = rule.apply(before, {
+      uidKey: goodKey,
+      format: 'uuid-v7',
+      replaceUnusableValues: true,
+    });
+
+    expect(after).toBe(before);
   });
 
   it('sees through YAML quoting when judging an id', () => {
