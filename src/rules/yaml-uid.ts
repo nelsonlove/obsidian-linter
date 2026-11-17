@@ -199,8 +199,9 @@ export default class YamlUid extends RuleBuilder<YamlUidOptions> {
 
       if (keyIsPresent) {
         // read with allowNestedKey false so a same-named key nested under something else cannot be
-        // mistaken for this note's own id
-        const existingValue = getYamlSectionValue(text, escapedUidKey, false);
+        // mistaken for this note's own id; the lookup parses the YAML and takes the key literally, so it
+        // gets the raw key, not the escaped one the regexes need
+        const existingValue = getYamlSectionValue(text, uidKey, false);
         if (isUsableUid(existingValue)) {
           return text;
         }
