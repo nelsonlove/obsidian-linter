@@ -18,7 +18,7 @@ describe('Check missing fields', () => {
 // only the settings UI is wrong.
 describe('Check dropdown values have a display label', () => {
   for (const rule of rules) {
-    const dropdowns = rule.options.filter((option) => option instanceof DropdownOption) as DropdownOption[];
+    const dropdowns = rule.options.filter((option): option is DropdownOption => option instanceof DropdownOption);
     if (dropdowns.length === 0) {
       continue;
     }
