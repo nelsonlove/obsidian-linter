@@ -57,7 +57,8 @@ function settingsWithEveryRuleEnabled(): LinterSettings {
       }
     }
 
-    config.enabled = true;
+    // yaml-uid writes a random id, so a document's hash would differ on every run; its own tests cover it
+    config.enabled = rule.settingsKey !== 'yaml-uid';
     settings.ruleConfigs[rule.settingsKey] = config;
   }
 
