@@ -2,6 +2,7 @@ import { moment } from 'obsidian';
 import { Options, RuleType } from '../rules';
 import RuleBuilder, { BooleanOptionBuilder, DropdownOptionBuilder, ExampleBuilder, OptionBuilderBase, TextOptionBuilder } from './rule-builder';
 import dedent from 'ts-dedent';
+import { parse } from 'yaml';
 import { getYamlSectionValue, initYAML, loadYAML, setYamlSection } from '../utils/yaml';
 import { yamlRegex } from '../utils/regex';
 
@@ -61,12 +62,13 @@ function isWritableFrontmatterKey(key: string): boolean {
   }
 
   try {
-    const parsed = loadYAML(`${key}: ${KEY_PROBE_VALUE}\n`);
+    // logLevel 'error' keeps the parser from printing a warning for a key such as `{uid` on every lint
+    const parsed = parse(`${key}: ${KEY_PROBE_VALUE}\n`, { logLevel: 'error' }) as unknown;
     return parsed != null &&
       typeof parsed === 'object' &&
       !Array.isArray(parsed) &&
       Object.keys(parsed).length === 1 &&
-      parsed[key] === KEY_PROBE_VALUE;
+      (parsed as Record<string, unknown>)[key] === KEY_PROBE_VALUE;
   } catch {
     return false;
   }
