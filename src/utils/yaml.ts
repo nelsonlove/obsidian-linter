@@ -243,7 +243,14 @@ function getYamlKeySourceRange(yaml: string, pair: YamlPair): { start: number; e
   const lineEnd = getLineEnd(yaml, keyStart);
   const line = yaml.substring(lineStart, lineEnd);
   const keyStartInLine = keyStart - lineStart;
-  const colonInLine = findKeyColon(line, keyStartInLine);
+  /*
+   * Look for the colon after the end of the key node, not after its start. A plain key may
+   * itself hold a colon that is not followed by a space, such as `dc:identifier`, and the
+   * first colon on the line is then part of the key.
+   */
+  const keyEnd = getYamlNodeEnd(pair.key);
+  const searchStartInLine = keyEnd != null && keyEnd > keyStart && keyEnd <= lineEnd ? keyEnd - lineStart : keyStartInLine;
+  const colonInLine = findKeyColon(line, searchStartInLine);
 
   if (colonInLine === -1) {
     return null;
