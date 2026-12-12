@@ -21,12 +21,12 @@ ruleTest({
       after: dedent`
         ---
         created: 2026-05-21T23:00:00Z
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       options: {
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
@@ -36,25 +36,25 @@ ruleTest({
       `,
       after: dedent`
         ---
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       options: {
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
       testName: 'An existing UUIDv7 is left alone',
       before: dedent`
         ---
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       after: dedent`
         ---
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -66,13 +66,13 @@ ruleTest({
       testName: 'An existing UUIDv4 is left alone even though the format is UUIDv7',
       before: dedent`
         ---
-        uid: 689ca1d9-f412-4a26-b798-98c52c9ed050
+        uid: aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       after: dedent`
         ---
-        uid: 689ca1d9-f412-4a26-b798-98c52c9ed050
+        uid: aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -86,13 +86,13 @@ ruleTest({
       testName: 'An existing UUIDv8 is left alone',
       before: dedent`
         ---
-        uid: 01a01c88-6928-8a74-abbc-1b3c940fd536
+        uid: aaaaaaaa-bbbb-8ccc-addd-eeeeeeeeeeee
         ---
         # Title
       `,
       after: dedent`
         ---
-        uid: 01a01c88-6928-8a74-abbc-1b3c940fd536
+        uid: aaaaaaaa-bbbb-8ccc-addd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -111,12 +111,12 @@ ruleTest({
       `,
       after: dedent`
         ---
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       options: {
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
@@ -134,7 +134,7 @@ ruleTest({
         # Title
       `,
       options: {
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
@@ -147,13 +147,13 @@ ruleTest({
       `,
       after: dedent`
         ---
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       options: {
         replaceInvalidValues: true,
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
@@ -162,7 +162,7 @@ ruleTest({
         ---
         metadata:
           uid:
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -170,7 +170,7 @@ ruleTest({
         ---
         metadata:
           uid:
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -189,13 +189,13 @@ ruleTest({
       after: dedent`
         ---
         created: 2026-05-21T23:00:00Z
-        note-id: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        note-id: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       options: {
         uidKey: 'note-id',
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
@@ -274,14 +274,14 @@ ruleTest({
         ---
         idXv2: some-unrelated-field-value
         other: keep-me
-        id.v2: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        id.v2: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       options: {
         uidKey: 'id.v2',
         replaceInvalidValues: true,
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
@@ -289,14 +289,14 @@ ruleTest({
       before: dedent`
         ---
         idXv2: some-unrelated-value
-        id.v2: 689ca1d9-f412-4a26-b798-98c52c9ed050
+        id.v2: aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       after: dedent`
         ---
         idXv2: some-unrelated-value
-        id.v2: 689ca1d9-f412-4a26-b798-98c52c9ed050
+        id.v2: aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -310,14 +310,14 @@ ruleTest({
       testName: 'An anchored id is never replaced, so an alias elsewhere is not left dangling',
       before: dedent`
         ---
-        uid: &myid 689ca1d9-f412-4a26-b798-98c52c9ed050
+        uid: &myid aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         other: *myid
         ---
         # Title
       `,
       after: dedent`
         ---
-        uid: &myid 689ca1d9-f412-4a26-b798-98c52c9ed050
+        uid: &myid aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         other: *myid
         ---
         # Title
@@ -331,13 +331,13 @@ ruleTest({
       testName: 'A tagged id is never replaced',
       before: dedent`
         ---
-        uid: !!str 689ca1d9-f412-4a26-b798-98c52c9ed050
+        uid: !!str aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       after: dedent`
         ---
-        uid: !!str 689ca1d9-f412-4a26-b798-98c52c9ed050
+        uid: !!str aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -350,13 +350,13 @@ ruleTest({
       testName: 'A quoted id is recognised and left alone even with replacement on',
       before: dedent`
         ---
-        uid: "689ca1d9-f412-4a26-b798-98c52c9ed050"
+        uid: "aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee"
         ---
         # Title
       `,
       after: dedent`
         ---
-        uid: "689ca1d9-f412-4a26-b798-98c52c9ed050"
+        uid: "aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee"
         ---
         # Title
       `,
@@ -369,13 +369,13 @@ ruleTest({
       testName: 'A single-quoted id is recognised and left alone',
       before: dedent`
         ---
-        uid: '689ca1d9-f412-4a26-b798-98c52c9ed050'
+        uid: 'aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee'
         ---
         # Title
       `,
       after: dedent`
         ---
-        uid: '689ca1d9-f412-4a26-b798-98c52c9ed050'
+        uid: 'aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee'
         ---
         # Title
       `,
@@ -389,14 +389,14 @@ ruleTest({
       before: dedent`
         ---
         uid: |
-          689ca1d9-f412-4a26-b798-98c52c9ed050
+          aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       after: dedent`
         ---
         uid: |
-          689ca1d9-f412-4a26-b798-98c52c9ed050
+          aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -410,14 +410,14 @@ ruleTest({
       before: dedent`
         ---
         uid: >
-          689ca1d9-f412-4a26-b798-98c52c9ed050
+          aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       after: dedent`
         ---
         uid: >
-          689ca1d9-f412-4a26-b798-98c52c9ed050
+          aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee
         ---
         # Title
       `,
@@ -477,12 +477,12 @@ ruleTest({
       `,
       after: dedent`
         ---
-        uid: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        uid: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       options: {
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
@@ -497,13 +497,13 @@ ruleTest({
       after: dedent`
         ---
         title: A note
-        dc:identifier: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555
+        dc:identifier: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee
         ---
         # Title
       `,
       options: {
         uidKey: 'dc:identifier',
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
@@ -521,20 +521,20 @@ ruleTest({
         # Title
       `,
       options: {
-        generateUid: fixedUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555'),
+        generateUid: fixedUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee'),
       },
     },
     {
       testName: 'An id with an inline comment is kept, comment and all',
       before: dedent`
         ---
-        uid: 689ca1d9-f412-4a26-b798-98c52c9ed050 # set by hand
+        uid: aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee # set by hand
         ---
         # Title
       `,
       after: dedent`
         ---
-        uid: 689ca1d9-f412-4a26-b798-98c52c9ed050 # set by hand
+        uid: aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee # set by hand
         ---
         # Title
       `,
@@ -591,9 +591,9 @@ describe('yaml-uid', () => {
   });
 
   it('treats every UUID version as usable and everything else as not', () => {
-    expect(isUsableUid('019e697e-a3af-7fdb-bbcf-5ca69a5f7555')).toBe(true);
-    expect(isUsableUid('689ca1d9-f412-4a26-b798-98c52c9ed050')).toBe(true);
-    expect(isUsableUid('01a01c88-6928-8a74-abbc-1b3c940fd536')).toBe(true);
+    expect(isUsableUid('aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee')).toBe(true);
+    expect(isUsableUid('aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee')).toBe(true);
+    expect(isUsableUid('aaaaaaaa-bbbb-8ccc-addd-eeeeeeeeeeee')).toBe(true);
     expect(isUsableUid('{{uuid}}')).toBe(false);
     expect(isUsableUid('note-0001')).toBe(false);
     expect(isUsableUid('')).toBe(false);
@@ -633,7 +633,7 @@ describe('yaml-uid', () => {
     ['a complex key marker', '? tag'],
   ])('writes nothing when the configured key is %s', (_label, badKey) => {
     const rule = YamlUid.getRule();
-    const before = '---\nnote-id: 689ca1d9-f412-4a26-b798-98c52c9ed050\n---\n# Title\n';
+    const before = '---\nnote-id: aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee\n---\n# Title\n';
 
     let after: string;
     expect(() => {
@@ -713,7 +713,7 @@ describe('yaml-uid', () => {
     ['a unicode key', 'üid'],
   ])('keeps an existing id under %s even when replacing unusable values', (_label, goodKey) => {
     const rule = YamlUid.getRule();
-    const before = `---\n${goodKey}: 019e697e-a3af-7fdb-bbcf-5ca69a5f7555\n---\n# Title\n`;
+    const before = `---\n${goodKey}: aaaaaaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee\n---\n# Title\n`;
     const after = rule.apply(before, {
       uidKey: goodKey,
       format: 'uuid-v7',
@@ -725,7 +725,7 @@ describe('yaml-uid', () => {
 
   it('treats a quoted id the same as a plain one, since the parser removes the quotes', () => {
     const rule = YamlUid.getRule();
-    for (const value of ['"689ca1d9-f412-4a26-b798-98c52c9ed050"', '\'689ca1d9-f412-4a26-b798-98c52c9ed050\'']) {
+    for (const value of ['"aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee"', '\'aaaaaaaa-bbbb-4ccc-9ddd-eeeeeeeeeeee\'']) {
       const before = `---\nuid: ${value}\n---\n# Title\n`;
       expect(rule.apply(before, { uidKey: 'uid', replaceInvalidValues: true })).toBe(before);
     }
